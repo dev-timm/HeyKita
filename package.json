@@ -14,7 +14,9 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "tokens:build": "pnpm --filter @kitaconnect/tokens build",
-    "tokens:check": "pnpm --filter @kitaconnect/tokens check"
+    "tokens:check": "pnpm --filter @kitaconnect/tokens check",
+    "storybook": "pnpm --filter @kitaconnect/ui storybook",
+    "storybook:build": "pnpm --filter @kitaconnect/ui build-storybook"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

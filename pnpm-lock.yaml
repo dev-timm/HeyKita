@@ -204,6 +204,9 @@ importers:
       '@kitaconnect/config':
         specifier: workspace:*
         version: link:../config
+      '@kitaconnect/tokens':
+        specifier: workspace:*
+        version: link:../tokens
       '@storybook/addon-a11y':
         specifier: 10.6.6
         version: 10.6.6(storybook@10.6.6(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))

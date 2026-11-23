@@ -1,0 +1,14 @@
+import type { Preview } from "@storybook/react-vite";
+import "@kitaconnect/tokens/tokens.css";
+
+const preview: Preview = {
+  parameters: {
+    a11y: {
+      // "todo": accessibility violations are shown in the a11y panel but do not
+      // fail. Switch to "error" from the Button component onwards.
+      test: "todo",
+    },
+  },
+};
+
+export default preview;
