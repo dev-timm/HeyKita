@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
 import "@kitaconnect/tokens/tokens.css";
+import "@kitaconnect/tokens/fonts.css";
 
 const preview: Preview = {
   parameters: {

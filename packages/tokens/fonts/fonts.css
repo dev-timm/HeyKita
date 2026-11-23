@@ -1,0 +1,12 @@
+/*
+ * Inter (variable font), self-hosted. The only place fonts are loaded.
+ * Imported once in Storybook (.storybook/preview.ts) and later once in apps/web.
+ * Source and license: see SOURCE.md and LICENSE.txt in this folder.
+ */
+@font-face {
+  font-family: "Inter";
+  src: url("./InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
