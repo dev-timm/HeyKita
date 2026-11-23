@@ -7,6 +7,15 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@kitaconnect/config": "workspace:*"
+    "@kitaconnect/config": "workspace:*",
+    "@storybook/addon-a11y": "10.6.6",
+    "@storybook/react-vite": "10.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.6",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
   }
 }
