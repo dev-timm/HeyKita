@@ -9,6 +9,15 @@ const preview: Preview = {
       // fail. Switch to "error" from the Button component onwards.
       test: "todo",
     },
+    options: {
+      // Sidebar order of the foundation pages.
+      storySort: {
+        order: [
+          "Foundations",
+          ["Introduction", "Colors", "Typography", "Spacing & Borders"],
+        ],
+      },
+    },
   },
 };
 

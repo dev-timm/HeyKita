@@ -228,6 +228,22 @@ export function referenceOf(token: Token, mode?: string): Token | undefined {
   return value.kind === "alias" ? findToken(value.target) : undefined;
 }
 
+/** The token and every token it refers to, e.g. text/primary, primary/default, purple/500. */
+export function referenceChain(token: Token, mode?: string): readonly Token[] {
+  const chain = [token];
+  let value = valueIn(token, mode);
+  while (value.kind === "alias") {
+    if (chain.length > MAX_REFERENCE_STEPS) {
+      fail(token.name, "reference chain too long");
+    }
+    const next = findToken(value.target);
+    chain.push(next);
+    // Alias and Primitives have one mode, so later steps use their only value.
+    value = valueIn(next);
+  }
+  return chain;
+}
+
 /** Follows the references down to the final raw value. */
 export function resolveValue(token: Token, mode?: string): string | number {
   let value = valueIn(token, mode);

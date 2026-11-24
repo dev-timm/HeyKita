@@ -1,4 +1,444 @@
-/* Shared styles for the foundation pages. Token variables only. */
+/*
+ * Docs layout values (owner decision D1, 2026-11-24): layout widths for the
+ * Storybook docs pages only. They are not design tokens and must never be used
+ * in components. CSS cannot read custom properties inside media or container
+ * queries, so the two switch points are written in their queries below
+ * (marked "D2" and "Layer row"); they are part of the same exception.
+ */
+.docsPage {
+  --docs-content-max-width: 1312px;
+  --docs-description-width: 320px;
+  --docs-column-gap: 128px;
+  --docs-lead-max-width: 650px;
+
+  background: var(--kc-surface-page);
+  color: var(--kc-text-body);
+  font-family: var(--kc-font-family-body);
+  font-weight: var(--kc-font-weight-medium);
+  font-size: var(--kc-paragraph-md-font-size);
+  line-height: var(--kc-paragraph-md-line-height);
+}
+
+.docsPage code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Docs layout (Step 8b). Token variables only, apart from the D1 values. */
+
+.docsBarInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kc-scale-100) var(--kc-scale-400);
+  padding: var(--kc-scale-400);
+  color: var(--kc-text-body);
+  font-size: var(--kc-paragraph-xsm-font-size);
+  line-height: var(--kc-paragraph-xsm-line-height);
+  text-transform: uppercase;
+}
+
+.docsContent {
+  max-inline-size: var(--docs-content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--kc-scale-400);
+}
+
+.docsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-600);
+  padding-block: var(--kc-scale-800);
+}
+
+.lead {
+  max-inline-size: var(--docs-lead-max-width);
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-lg-font-size);
+  line-height: var(--kc-paragraph-lg-line-height);
+}
+
+.docsSection {
+  display: grid;
+  gap: var(--kc-scale-600);
+  padding-block: var(--kc-scale-800);
+}
+
+.docsSection + .docsSection {
+  border-block-start: var(--kc-border-width-sm) solid
+    var(--kc-border-default-light);
+}
+
+.docsDescription,
+.descriptionText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-300);
+}
+
+.descriptionText {
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-sm-font-size);
+  line-height: var(--kc-paragraph-sm-line-height);
+}
+
+.descriptionText p,
+.meta {
+  margin: var(--kc-scale-0);
+}
+
+.meta {
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-xsm-font-size);
+  line-height: var(--kc-paragraph-xsm-line-height);
+}
+
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-300);
+  min-inline-size: var(--kc-scale-0);
+  padding: var(--kc-scale-400);
+  border-radius: var(--kc-border-radius-lg);
+  background: var(--kc-surface-neutral-very-light);
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-xsm-font-size);
+  line-height: var(--kc-paragraph-xsm-line-height);
+}
+
+.cardLabel {
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-xsm-font-size);
+  line-height: var(--kc-paragraph-xsm-line-height);
+  text-transform: uppercase;
+}
+
+.cardHighlight > .cardLabel,
+.cardItemHighlight > .cardLabel {
+  color: var(--kc-text-primary);
+}
+
+.cardItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-300);
+  margin: var(--kc-scale-0);
+  padding: var(--kc-scale-0);
+  list-style: none;
+}
+
+.cardItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-200);
+  min-inline-size: var(--kc-scale-0);
+  padding: var(--kc-scale-400);
+  border-radius: var(--kc-border-radius-md);
+  background: var(--kc-surface-default);
+  overflow-wrap: anywhere;
+}
+
+.card .values {
+  grid-template-columns: auto minmax(var(--kc-scale-0), 1fr);
+}
+
+.card .values dt {
+  white-space: nowrap;
+}
+
+.card .values dd {
+  overflow-wrap: anywhere;
+}
+
+.card.cardHighlight,
+.cardItem.cardItemHighlight {
+  background: var(--kc-surface-primary-light);
+}
+
+.itemText {
+  margin: var(--kc-scale-0);
+}
+
+/* Inside cards: dark text for names, examples and values; light for the rest. */
+.darkText {
+  color: var(--kc-text-body);
+}
+
+.lightText {
+  color: var(--kc-text-body-light);
+}
+
+.layerName {
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-body);
+  font-family: var(--kc-font-family-headings);
+  font-weight: var(--kc-font-weight-bold);
+  font-size: var(--kc-h4-font-size);
+  line-height: var(--kc-h4-line-height);
+}
+
+/* The table inside a card: white rows; the focus ring stays. */
+
+.card .tableWrap {
+  border: none;
+  border-radius: var(--kc-border-radius-md);
+}
+
+.card .tableWrap:focus-visible {
+  outline: var(--kc-border-width-md) solid var(--kc-border-primary-focus);
+  outline-offset: var(--kc-scale-50);
+}
+
+.card .table {
+  border-collapse: separate;
+  border-spacing: var(--kc-scale-0) var(--kc-scale-300);
+}
+
+.card .table th,
+.card .table td {
+  border-block-end: none;
+}
+
+.card .table thead th {
+  background: none;
+  color: var(--kc-text-body-light);
+  font-weight: var(--kc-font-weight-medium);
+}
+
+/* Body cells are dark; the Contains column uses .lightText. */
+.card .table tbody > tr > * {
+  background: var(--kc-surface-default);
+  color: var(--kc-text-body);
+}
+
+.card .table tbody th {
+  font-weight: var(--kc-font-weight-medium);
+}
+
+.card .table tbody > tr > .lightText {
+  color: var(--kc-text-body-light);
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.card .table tbody > tr > :first-child {
+  border-start-start-radius: var(--kc-border-radius-md);
+  border-end-start-radius: var(--kc-border-radius-md);
+}
+
+.card .table tbody > tr > :last-child {
+  border-start-end-radius: var(--kc-border-radius-md);
+  border-end-end-radius: var(--kc-border-radius-md);
+}
+
+/* Layer cards */
+
+.layerRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-200);
+}
+
+.layerArrow {
+  align-self: center;
+  color: var(--kc-text-body-light);
+}
+
+.arrow {
+  color: var(--kc-text-body-light);
+}
+
+.arrowRight {
+  display: none;
+}
+
+/* Reference chains */
+
+.chainGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-200);
+}
+
+.chainRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kc-scale-200);
+  margin: var(--kc-scale-0);
+}
+
+.chainMode {
+  min-inline-size: var(--kc-scale-1000);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-scale-100);
+  padding: var(--kc-scale-100) var(--kc-scale-200);
+  border-radius: var(--kc-border-radius-md);
+  background: var(--kc-surface-default);
+  color: var(--kc-text-body);
+  overflow-wrap: anywhere;
+}
+
+.swatchSmall,
+.radiusSmall {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  border: var(--kc-border-width-sm) solid var(--kc-border-default);
+}
+
+.swatchSmall {
+  inline-size: var(--kc-scale-400);
+  block-size: var(--kc-scale-400);
+  border-radius: var(--kc-border-radius-sm);
+}
+
+.radiusSmall {
+  inline-size: var(--kc-scale-600);
+  block-size: var(--kc-scale-600);
+  border-color: var(--kc-border-primary);
+  background: var(--kc-surface-primary-light);
+}
+
+/* Rules */
+
+.ruleItem {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--kc-scale-300);
+}
+
+.ruleNumber {
+  flex: none;
+  color: var(--kc-text-primary);
+  font-weight: var(--kc-font-weight-semi-bold);
+}
+
+.ruleBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-100);
+  min-inline-size: var(--kc-scale-0);
+}
+
+.ruleTitle,
+.ruleText {
+  margin: var(--kc-scale-0);
+}
+
+.ruleTitle {
+  color: var(--kc-text-body);
+  font-weight: var(--kc-font-weight-semi-bold);
+}
+
+/* Naming rows */
+
+.patternTitle {
+  color: var(--kc-text-body);
+  font-size: var(--kc-paragraph-sm-font-size);
+  font-weight: var(--kc-font-weight-semi-bold);
+  line-height: var(--kc-paragraph-sm-line-height);
+}
+
+.nameRow {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--kc-scale-400);
+}
+
+.nameLabel {
+  flex: none;
+  min-inline-size: var(--kc-scale-1600);
+  color: var(--kc-text-body);
+}
+
+.inlineList {
+  min-inline-size: var(--kc-scale-0);
+  margin: var(--kc-scale-0);
+  padding: var(--kc-scale-0);
+  list-style: none;
+}
+
+.inlineList > li {
+  display: inline;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: var(--kc-scale-25);
+  block-size: var(--kc-scale-25);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* D2: two columns from a preview width of 1024px; below that they stack. */
+@media (min-width: 1024px) {
+  .docsBarInner {
+    padding: var(--kc-scale-1000) var(--kc-scale-800);
+  }
+
+  .docsHeader {
+    padding-block: var(--kc-scale-1600);
+  }
+
+  .docsContent {
+    padding-inline: var(--kc-scale-1600);
+  }
+
+  .docsSection {
+    padding-block: var(--kc-scale-1200);
+    grid-template-columns:
+      var(--docs-description-width)
+      minmax(var(--kc-scale-0), 1fr);
+    column-gap: var(--docs-column-gap);
+  }
+
+  .card {
+    padding: var(--kc-scale-600);
+  }
+}
+
+/*
+ * Narrow card: below 640px card width, the layer cards and the chain rows
+ * stack (with ↓ arrows); from 640px they sit in a row (with → arrows).
+ */
+@container (min-width: 640px) {
+  .layerRow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .layerRow > .cardItem {
+    flex: 1 1 var(--kc-scale-0);
+  }
+
+  .chainRow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .arrowRight {
+    display: inline;
+  }
+
+  .arrowDown {
+    display: none;
+  }
+}
+
+/* Plain styles, used by the pages until their design stage. Token variables only. */
 
 .page {
   display: flex;
