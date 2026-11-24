@@ -228,8 +228,8 @@ export function referenceOf(token: Token, mode?: string): Token | undefined {
   return value.kind === "alias" ? findToken(value.target) : undefined;
 }
 
-/** Follows the references down to the final hex color, e.g. "#2975cc". */
-export function resolveColor(token: Token, mode?: string): string {
+/** Follows the references down to the final raw value. */
+export function resolveValue(token: Token, mode?: string): string | number {
   let value = valueIn(token, mode);
   for (let step = 0; value.kind === "alias"; step++) {
     if (step >= MAX_REFERENCE_STEPS) {
@@ -238,10 +238,23 @@ export function resolveColor(token: Token, mode?: string): string {
     // Alias and Primitives have one mode, so later steps use their only value.
     value = valueIn(findToken(value.target));
   }
-  if (typeof value.value !== "string" || !COLOR_PATTERN.test(value.value)) {
+  return value.value;
+}
+
+/** The final hex color, e.g. "#2975cc". */
+export function resolveColor(token: Token, mode?: string): string {
+  const value = resolveValue(token, mode);
+  if (typeof value !== "string" || !COLOR_PATTERN.test(value)) {
     fail(token.name, "expected a color like #rrggbb");
   }
-  return value.value;
+  return value;
+}
+
+/** The final number, e.g. 32 (px). */
+export function resolveNumber(token: Token, mode?: string): number {
+  const value = resolveValue(token, mode);
+  if (typeof value !== "number") fail(token.name, "expected a number");
+  return value;
 }
 
 /** "blue/100" -> "blue". */

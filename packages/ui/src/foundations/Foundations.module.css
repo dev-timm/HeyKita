@@ -172,3 +172,38 @@
   line-height: var(--kc-paragraph-sm-line-height);
   overflow-wrap: anywhere;
 }
+
+/* Typography page */
+
+.styleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-600);
+  margin: var(--kc-scale-0);
+  padding: var(--kc-scale-0);
+  list-style: none;
+}
+
+.styleItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-200);
+  padding-block-end: var(--kc-scale-600);
+  border-block-end: var(--kc-border-width-sm) solid var(--kc-border-default);
+  overflow-wrap: anywhere;
+}
+
+.styleItem:last-child {
+  padding-block-end: var(--kc-scale-0);
+  border-block-end: none;
+}
+
+.sample {
+  margin: var(--kc-scale-0);
+}
+
+.codeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-scale-100) var(--kc-scale-200);
+}
