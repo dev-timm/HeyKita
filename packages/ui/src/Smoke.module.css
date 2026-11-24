@@ -1,6 +1,0 @@
-.text {
-  color: var(--kc-text-body);
-  font-family: var(--kc-font-family-body);
-  font-size: var(--kc-paragraph-md-font-size);
-  line-height: var(--kc-paragraph-md-line-height);
-}

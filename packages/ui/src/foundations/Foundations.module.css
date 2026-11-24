@@ -1,0 +1,86 @@
+/* Shared styles for the foundation pages. Token variables only. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-1000);
+  color: var(--kc-text-body);
+  background: var(--kc-surface-page);
+  font-family: var(--kc-font-family-body);
+  font-weight: var(--kc-font-weight-medium);
+  font-size: var(--kc-paragraph-md-font-size);
+  line-height: var(--kc-paragraph-md-line-height);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-400);
+}
+
+.title {
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-headings);
+  font-family: var(--kc-font-family-headings);
+  font-weight: var(--kc-font-weight-black);
+  font-size: var(--kc-h1-font-size);
+  line-height: var(--kc-h1-line-height);
+}
+
+.heading {
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-headings);
+  font-family: var(--kc-font-family-headings);
+  font-weight: var(--kc-font-weight-bold);
+  font-size: var(--kc-h2-font-size);
+  line-height: var(--kc-h2-line-height);
+}
+
+.text {
+  margin: var(--kc-scale-0);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-200);
+  margin: var(--kc-scale-0);
+  padding-inline-start: var(--kc-scale-600);
+}
+
+.list .list {
+  margin-block-start: var(--kc-scale-200);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: var(--kc-border-width-sm) solid var(--kc-border-default);
+  border-radius: var(--kc-border-radius-lg);
+}
+
+.tableWrap:focus-visible {
+  outline: var(--kc-border-width-md) solid var(--kc-border-primary-focus);
+  outline-offset: var(--kc-scale-50);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--kc-scale-200) var(--kc-scale-300);
+  border-block-end: var(--kc-border-width-sm) solid var(--kc-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--kc-surface-neutral-very-light);
+  font-weight: var(--kc-font-weight-semi-bold);
+}
+
+.table tbody tr:last-child > * {
+  border-block-end: none;
+}
