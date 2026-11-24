@@ -207,3 +207,35 @@
   flex-wrap: wrap;
   gap: var(--kc-scale-100) var(--kc-scale-200);
 }
+
+/* Spacing & Borders page */
+
+.scaleRow {
+  display: grid;
+  grid-template-columns: 1fr var(--kc-scale-1600);
+  align-items: center;
+  gap: var(--kc-scale-400);
+}
+
+.bar {
+  display: block;
+  block-size: var(--kc-scale-400);
+  background: var(--kc-surface-primary);
+}
+
+.widthExample,
+.radiusExample {
+  display: block;
+  inline-size: var(--kc-scale-1600);
+  block-size: var(--kc-scale-1600);
+  background: var(--kc-surface-primary-light);
+}
+
+.widthExample {
+  border-style: solid;
+  border-color: var(--kc-border-primary);
+}
+
+.radiusExample {
+  border: var(--kc-border-width-sm) solid var(--kc-border-primary);
+}
