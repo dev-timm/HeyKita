@@ -10,6 +10,9 @@
 
 import tokensJson from "@kitaconnect/tokens/tokens.json";
 
+const COLOR_PATTERN = /^#[0-9a-f]{6}$/;
+const MAX_REFERENCE_STEPS = 10;
+
 export const COLLECTION_NAMES = [
   "Primitives",
   "Alias",
@@ -187,4 +190,107 @@ export function getCollection(name: CollectionName): Collection {
   const found = tokenData.collections.find((c) => c.name === name);
   if (found === undefined) fail("collections", `"${name}" is missing`);
   return found;
+}
+
+const tokensByKey = new Map<string, Token>(
+  tokenData.collections.flatMap((c) =>
+    c.tokens.map((t) => [`${c.name}: ${t.name}`, t] as const),
+  ),
+);
+
+/** The token a reference points to. A missing target is an error. */
+export function findToken(reference: TokenReference): Token {
+  const found = tokensByKey.get(`${reference.collection}: ${reference.name}`);
+  if (found === undefined) {
+    fail("references", `missing "${reference.collection}: ${reference.name}"`);
+  }
+  return found;
+}
+
+/** The value in a mode; without a mode, the token must have exactly one value. */
+function valueIn(token: Token, mode?: string): TokenValue {
+  const values = [...token.values.values()];
+  const value =
+    mode === undefined
+      ? values.length === 1
+        ? values[0]
+        : undefined
+      : token.values.get(mode);
+  if (value === undefined) {
+    fail(token.name, `no value for ${mode ?? "its only mode"}`);
+  }
+  return value;
+}
+
+/** The token this one refers to directly in a mode, or undefined for a raw value. */
+export function referenceOf(token: Token, mode?: string): Token | undefined {
+  const value = valueIn(token, mode);
+  return value.kind === "alias" ? findToken(value.target) : undefined;
+}
+
+/** Follows the references down to the final hex color, e.g. "#2975cc". */
+export function resolveColor(token: Token, mode?: string): string {
+  let value = valueIn(token, mode);
+  for (let step = 0; value.kind === "alias"; step++) {
+    if (step >= MAX_REFERENCE_STEPS) {
+      fail(token.name, "reference chain too long");
+    }
+    // Alias and Primitives have one mode, so later steps use their only value.
+    value = valueIn(findToken(value.target));
+  }
+  if (typeof value.value !== "string" || !COLOR_PATTERN.test(value.value)) {
+    fail(token.name, "expected a color like #rrggbb");
+  }
+  return value.value;
+}
+
+/** "blue/100" -> "blue". */
+export function groupOf(name: string): string {
+  const slash = name.lastIndexOf("/");
+  return slash === -1 ? name : name.slice(0, slash);
+}
+
+/** Numbers in ascending order (10, 50, 100 ...), then names alphabetically. */
+function compareTokens(a: Token, b: Token): number {
+  const x = a.name.slice(a.name.lastIndexOf("/") + 1);
+  const y = b.name.slice(b.name.lastIndexOf("/") + 1);
+  const xIsNumber = /^\d+$/.test(x);
+  const yIsNumber = /^\d+$/.test(y);
+  if (xIsNumber && yIsNumber) return Number(x) - Number(y);
+  if (xIsNumber !== yIsNumber) return xIsNumber ? -1 : 1;
+  return x.localeCompare(y, "en");
+}
+
+export interface TokenGroup {
+  readonly name: string;
+  readonly tokens: readonly Token[];
+}
+
+/**
+ * Groups tokens by the part of the name before the last "/". Groups named in
+ * `order` come first, in that order; the rest follow in data order. A group in
+ * `order` without tokens is an error, so a renamed group cannot vanish silently.
+ */
+export function groupTokens(
+  tokens: readonly Token[],
+  order: readonly string[] = [],
+): readonly TokenGroup[] {
+  const groups = new Map<string, Token[]>();
+  for (const token of tokens) {
+    const name = groupOf(token.name);
+    const list = groups.get(name);
+    if (list === undefined) groups.set(name, [token]);
+    else list.push(token);
+  }
+  for (const name of order) {
+    if (!groups.has(name)) fail("groups", `no tokens in group "${name}"`);
+  }
+  const names = [
+    ...order,
+    ...[...groups.keys()].filter((name) => !order.includes(name)),
+  ];
+  return names.map((name) => ({
+    name,
+    tokens: [...(groups.get(name) ?? [])].sort(compareTokens),
+  }));
 }
