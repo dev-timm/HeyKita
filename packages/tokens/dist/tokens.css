@@ -167,7 +167,7 @@
 
 /* 3a. Semantic / Color, Light (default): references to Alias */
 :root {
-  --kc-border-default: var(--kc-neutral-200);
+  --kc-border-default: var(--kc-neutral-300);
   --kc-border-default-hover-light: var(--kc-neutral-200);
   --kc-border-default-light: var(--kc-neutral-100);
   --kc-border-error: var(--kc-error-default);
@@ -183,13 +183,13 @@
   --kc-border-primary-disabled: var(--kc-primary-400);
   --kc-border-primary-focus: var(--kc-primary-default);
   --kc-border-primary-hover: var(--kc-primary-600);
-  --kc-border-success: var(--kc-success-default);
+  --kc-border-success: var(--kc-success-700);
   --kc-border-success-disabled: var(--kc-success-400);
-  --kc-border-success-hover: var(--kc-success-700);
+  --kc-border-success-hover: var(--kc-success-800);
   --kc-border-success-light: var(--kc-success-200);
-  --kc-border-warning: var(--kc-warning-default);
+  --kc-border-warning: var(--kc-warning-600);
   --kc-border-warning-disabled: var(--kc-warning-400);
-  --kc-border-warning-hover: var(--kc-warning-600);
+  --kc-border-warning-hover: var(--kc-warning-700);
   --kc-border-warning-light: var(--kc-warning-200);
   --kc-icon-default: var(--kc-neutral-default);
   --kc-icon-default-hover: var(--kc-neutral-800);
@@ -201,10 +201,10 @@
   --kc-icon-on-action: var(--kc-neutral-white);
   --kc-icon-primary: var(--kc-primary-default);
   --kc-icon-primary-hover: var(--kc-primary-600);
-  --kc-icon-success: var(--kc-success-default);
-  --kc-icon-success-hover: var(--kc-success-700);
-  --kc-icon-warning: var(--kc-warning-default);
-  --kc-icon-warning-hover: var(--kc-warning-600);
+  --kc-icon-success: var(--kc-success-700);
+  --kc-icon-success-hover: var(--kc-success-800);
+  --kc-icon-warning: var(--kc-warning-600);
+  --kc-icon-warning-hover: var(--kc-warning-700);
   --kc-surface-default: var(--kc-neutral-white);
   --kc-surface-error: var(--kc-error-default);
   --kc-surface-error-disabled: var(--kc-error-400);
@@ -225,36 +225,36 @@
   --kc-surface-primary-hover: var(--kc-primary-600);
   --kc-surface-primary-hover-light: var(--kc-primary-50);
   --kc-surface-primary-light: var(--kc-primary-50);
-  --kc-surface-success: var(--kc-success-default);
+  --kc-surface-success: var(--kc-success-700);
   --kc-surface-success-disabled: var(--kc-success-400);
-  --kc-surface-success-hover: var(--kc-success-700);
+  --kc-surface-success-hover: var(--kc-success-800);
   --kc-surface-success-light: var(--kc-success-50);
-  --kc-surface-warning: var(--kc-warning-default);
+  --kc-surface-warning: var(--kc-warning-600);
   --kc-surface-warning-disabled: var(--kc-warning-400);
-  --kc-surface-warning-hover: var(--kc-warning-600);
+  --kc-surface-warning-hover: var(--kc-warning-700);
   --kc-surface-warning-light: var(--kc-warning-50);
   --kc-text-body: var(--kc-neutral-default);
   --kc-text-body-hover: var(--kc-neutral-800);
   --kc-text-body-light: var(--kc-neutral-400);
   --kc-text-disabled: var(--kc-neutral-300);
-  --kc-text-error: var(--kc-error-default);
+  --kc-text-error: var(--kc-error-600);
   --kc-text-error-dark: var(--kc-error-800);
-  --kc-text-error-hover: var(--kc-error-600);
+  --kc-text-error-hover: var(--kc-error-700);
   --kc-text-headings: var(--kc-neutral-800);
   --kc-text-headings-light: var(--kc-neutral-400);
-  --kc-text-information: var(--kc-information-default);
+  --kc-text-information: var(--kc-information-600);
   --kc-text-information-dark: var(--kc-information-800);
-  --kc-text-information-hover: var(--kc-information-600);
+  --kc-text-information-hover: var(--kc-information-700);
   --kc-text-on-action: var(--kc-neutral-white);
   --kc-text-placeholder: var(--kc-neutral-400);
   --kc-text-primary: var(--kc-primary-default);
   --kc-text-primary-hover: var(--kc-primary-600);
-  --kc-text-success: var(--kc-success-default);
+  --kc-text-success: var(--kc-success-700);
   --kc-text-success-dark: var(--kc-success-800);
-  --kc-text-success-hover: var(--kc-success-700);
-  --kc-text-warning: var(--kc-warning-600);
+  --kc-text-success-hover: var(--kc-success-800);
+  --kc-text-warning: var(--kc-warning-700);
   --kc-text-warning-dark: var(--kc-warning-800);
-  --kc-text-warning-hover: var(--kc-warning-700);
+  --kc-text-warning-hover: var(--kc-warning-800);
 }
 
 /* 3b. Semantic / Color, Dark: only inside [data-theme="dark"]. Not switched on anywhere yet. */
