@@ -533,8 +533,9 @@
 
 /*
  * Narrow card: below 640px width of a card or plain content, the layer cards
- * and the chain rows stack (with ↓ arrows) and the usage chips sit in one
- * column; from 640px they sit in a row (with → arrows) and in two columns.
+ * and the chain rows stack (with ↓ arrows), the usage chips sit in one column
+ * and the body style labels sit above their samples; from 640px they sit in a
+ * row (with → arrows), in two columns, and beside their samples.
  */
 @container (min-width: 640px) {
   .chipColumns {
@@ -562,6 +563,13 @@
 
   .arrowDown {
     display: none;
+  }
+
+  /* Two classes, so it wins over the base rule further down the file. */
+  .variantList > .variantRow {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--kc-scale-400);
   }
 }
 
@@ -719,9 +727,10 @@
   overflow-wrap: anywhere;
 }
 
-/* Typography page */
+/* Typography page (stage 3). Sample fonts come from inline token variables. */
 
-.styleList {
+/* Entries directly on the card, without white boxes, separated by spacing only. */
+.plainItems {
   display: flex;
   flex-direction: column;
   gap: var(--kc-scale-600);
@@ -730,22 +739,79 @@
   list-style: none;
 }
 
-.styleItem {
+.plainItems > li {
   display: flex;
   flex-direction: column;
   gap: var(--kc-scale-200);
-  padding-block-end: var(--kc-scale-600);
-  border-block-end: var(--kc-border-width-sm) solid var(--kc-border-default);
+  min-inline-size: var(--kc-scale-0);
   overflow-wrap: anywhere;
 }
 
-.styleItem:last-child {
-  padding-block-end: var(--kc-scale-0);
-  border-block-end: none;
+/* Body entries: title line to the variant rows. */
+.plainItems > .styleGroup {
+  gap: var(--kc-scale-300);
 }
 
-.sample {
+.styleSample {
   margin: var(--kc-scale-0);
+  color: var(--kc-text-body);
+}
+
+.headingSample {
+  color: var(--kc-text-headings);
+}
+
+.primitiveSample {
+  font-size: var(--kc-paragraph-lg-font-size);
+  line-height: var(--kc-paragraph-lg-line-height);
+}
+
+/* The Link styles: a CSS keyword, there is no token for it. */
+.underline {
+  text-decoration-line: underline;
+}
+
+.sampleCaption {
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-body-light);
+}
+
+.styleGroupTitle {
+  margin: var(--kc-scale-0);
+  font-size: var(--kc-paragraph-sm-font-size);
+  line-height: var(--kc-paragraph-sm-line-height);
+}
+
+.styleGroupName {
+  color: var(--kc-text-body);
+  font-weight: var(--kc-font-weight-semi-bold);
+}
+
+.styleGroupSize {
+  color: var(--kc-text-body-light);
+  font-weight: var(--kc-font-weight-regular);
+}
+
+.variantList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-300);
+  margin: var(--kc-scale-0);
+  padding: var(--kc-scale-0);
+  list-style: none;
+}
+
+.variantRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-100);
+  min-inline-size: var(--kc-scale-0);
+}
+
+.variantLabel {
+  flex: none;
+  min-inline-size: var(--kc-scale-1600);
+  color: var(--kc-text-body-light);
 }
 
 .codeList {
