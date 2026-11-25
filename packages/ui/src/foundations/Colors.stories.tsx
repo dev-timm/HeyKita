@@ -355,7 +355,13 @@ function ColorsPage() {
               variant="plain"
               title={info.title}
               description={<p>{info.description}</p>}
-              meta={`${group.tokens.length} ${isFoundations ? "colors" : "steps"} · CSS: --kc-${group.name}-*`}
+              meta={
+                <>
+                  {group.tokens.length} {isFoundations ? "colors" : "steps"} ·
+                  CSS:{" "}
+                  <span className={styles.noWrap}>--kc-{group.name}-*</span>
+                </>
+              }
             >
               <BarList>
                 {(isFoundations ? foundations : group.tokens).map((token) => (
@@ -393,7 +399,12 @@ function ColorsPage() {
               variant="plain"
               title={capitalize(group.name)}
               description={<p>{ramp.description}</p>}
-              meta={`${tokens.length} tokens · CSS: --kc-${group.name}-*`}
+              meta={
+                <>
+                  {tokens.length} tokens · CSS:{" "}
+                  <span className={styles.noWrap}>--kc-{group.name}-*</span>
+                </>
+              }
             >
               <BarList>
                 {tokens.map((token) => {

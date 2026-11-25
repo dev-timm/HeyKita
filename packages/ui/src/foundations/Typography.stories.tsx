@@ -7,21 +7,15 @@ import {
   type Token,
   findToken,
   getCollection,
-  groupOf,
   resolveNumber,
   resolveValue,
 } from "./tokens";
 
-/** Same as the build script: 1rem = 16px. */
-const PX_PER_REM = 16;
 /** D6: the German letters check Inter's glyph coverage. */
 const SAMPLE = "Find the right Kita for your family. ÄÖÜ äöü ß 0123456789";
 const HEADING_SAMPLE = "Find the right Kita for your family";
-const SHORT_SAMPLE = "Aa Bb Cc ÄÖÜ äöü ß 0123456789";
-/** Lightest to heaviest. Every Primitives font weight must be listed here. */
-const WEIGHT_ORDER = ["regular", "medium", "semi bold", "bold", "black"];
 
-/** D7: Desktop first. Both modes must exist in Semantic / Typography. */
+/** Both modes must exist in Semantic / Typography. */
 const MODES = ["Desktop", "Mobile"] as const;
 type Mode = (typeof MODES)[number];
 
@@ -121,11 +115,6 @@ function cssVar(token: Token): string {
 /** "Headings/H1" -> "H1". */
 function leaf(name: string): string {
   return name.slice(name.lastIndexOf("/") + 1);
-}
-
-function formatSize(token: Token, mode: Mode): string {
-  const px = resolveNumber(token, mode);
-  return `${px}px (${px / PX_PER_REM}rem)`;
 }
 
 /** "32px / 40px": font size / line height in one mode. */
@@ -291,51 +280,11 @@ function BodySizeItem({ group }: { group: BodyGroup }) {
   );
 }
 
-function PrimitiveItem({
-  token,
-  property,
-}: {
-  token: Token;
-  property: "fontFamily" | "fontWeight";
-}) {
-  return (
-    <li>
-      <p className={joinClasses(styles.itemText, styles.darkText)}>
-        <code>{token.name}</code>
-      </p>
-      <p
-        className={joinClasses(styles.styleSample, styles.primitiveSample)}
-        style={{ [property]: cssVar(token) }}
-      >
-        {SHORT_SAMPLE}
-      </p>
-      <p className={styles.sampleCaption}>
-        {String(resolveValue(token))}
-        <Dot />
-        <code>{token.cssName}</code>
-      </p>
-    </li>
-  );
-}
-
 function TypographyPage() {
   const collection = getCollection("Semantic / Typography");
   for (const mode of MODES) {
     if (!collection.modes.includes(mode)) fail(`mode ${mode} is missing`);
   }
-  const sizeTokens = collection.tokens;
-  const primitives = getCollection("Primitives").tokens;
-  const families = primitives.filter((t) => groupOf(t.name) === "font family");
-  const weightCount = primitives.filter(
-    (t) => groupOf(t.name) === "font weight",
-  ).length;
-  if (weightCount !== WEIGHT_ORDER.length) {
-    fail(`expected ${WEIGHT_ORDER.length} font weights, found ${weightCount}`);
-  }
-  const weights = WEIGHT_ORDER.map((w) => primitive(`font weight/${w}`));
-  const unusedWeights = weights.filter(
-    (w) => !TEXT_STYLES.some((s) => s.weight === w.name),
-  );
 
   const headings = TEXT_STYLES.filter((s) => s.name.startsWith("Headings/"));
   const body = TEXT_STYLES.filter((s) => s.name.startsWith("Body/"));
@@ -351,11 +300,6 @@ function TypographyPage() {
   const bodyNote = mobileNote(
     groups.filter((g) => differsOnMobile(g.size)).map((g) => g.name),
   );
-  const weightNote =
-    unusedWeights.length === 0
-      ? "all used by text styles"
-      : `${unusedWeights.map((w) => String(resolveValue(w))).join(", ")} not used by any text style`;
-
   return (
     <DocsPage
       title="Typography"
@@ -430,96 +374,6 @@ function TypographyPage() {
                 <p className={styles.ruleText}>{practice.text}</p>
               </div>
             </li>
-          ))}
-        </ul>
-      </DocsSection>
-
-      <DocsSection
-        id="sizes"
-        title="Size tokens"
-        cardLabel="Size tokens"
-        description={
-          <p>
-            Values in px, with the rem value used in CSS in brackets (1rem =
-            16px).
-          </p>
-        }
-        meta={`${sizeTokens.length} tokens · ${MODES.join(" / ")}`}
-      >
-        <div
-          className={styles.tableWrap}
-          role="region"
-          aria-label="Typography size tokens table"
-          tabIndex={0}
-        >
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th scope="col">Token</th>
-                <th scope="col">CSS variable</th>
-                {MODES.map((mode) => (
-                  <th key={mode} scope="col">
-                    {mode}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {sizeTokens.map((token) => (
-                <tr key={token.cssName}>
-                  <th scope="row">{token.name}</th>
-                  <td className={styles.lightText}>
-                    <code>{token.cssName}</code>
-                  </td>
-                  {MODES.map((mode) => (
-                    <td key={mode} className={styles.noWrap}>
-                      {formatSize(token, mode)}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </DocsSection>
-
-      <DocsSection
-        id="families"
-        title="Font families"
-        cardLabel="Font families"
-        description={
-          <p>
-            Font families and weights come from Primitives, a temporary
-            exception until semantic typography tokens exist.
-          </p>
-        }
-        meta={`${families.length} families`}
-      >
-        <ul className={styles.plainItems} role="list">
-          {families.map((token) => (
-            <PrimitiveItem
-              key={token.cssName}
-              token={token}
-              property="fontFamily"
-            />
-          ))}
-        </ul>
-      </DocsSection>
-
-      <DocsSection
-        id="weights"
-        title="Font weights"
-        cardLabel="Font weights"
-        description={<p>From lightest to heaviest.</p>}
-        meta={`${weights.length} weights · ${weightNote}`}
-      >
-        <ul className={styles.plainItems} role="list">
-          {weights.map((token) => (
-            <PrimitiveItem
-              key={token.cssName}
-              token={token}
-              property="fontWeight"
-            />
           ))}
         </ul>
       </DocsSection>

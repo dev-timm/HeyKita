@@ -73,7 +73,8 @@ type DocsSectionProps = {
   id: string;
   title: string;
   description: ReactNode;
-  meta?: string;
+  /** Text, or text with e.g. .noWrap spans for CSS name patterns. */
+  meta?: ReactNode;
   /** 2 (default) on single-level pages, 3 inside a DocsPart. */
   headingLevel?: 2 | 3;
   children: ReactNode;
