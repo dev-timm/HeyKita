@@ -3,7 +3,7 @@
  * Storybook docs pages only. They are not design tokens and must never be used
  * in components. CSS cannot read custom properties inside media or container
  * queries, so the two switch points are written in their queries below
- * (marked "D2" and "Layer row"); they are part of the same exception.
+ * (marked "D2" and "Narrow card"); they are part of the same exception.
  */
 .docsPage {
   --docs-content-max-width: 1312px;
@@ -382,6 +382,124 @@
   white-space: nowrap;
 }
 
+/* Parts: a heading and intro above several sections (Colors page). */
+
+.docsPart + .docsPart {
+  padding-block-start: var(--kc-scale-800);
+  border-block-start: var(--kc-border-width-sm) solid
+    var(--kc-border-default-light);
+}
+
+.partHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-300);
+}
+
+.partTitle {
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-headings);
+  font-family: var(--kc-font-family-headings);
+  font-weight: var(--kc-font-weight-bold);
+  font-size: var(--kc-h2-font-size);
+  line-height: var(--kc-h2-line-height);
+}
+
+.partIntro {
+  max-inline-size: var(--docs-lead-max-width);
+  margin: var(--kc-scale-0);
+  color: var(--kc-text-body-light);
+}
+
+/* Plain sections: content without a card, still a container for the 640px query. */
+
+.plainContent {
+  container-type: inline-size;
+  min-inline-size: var(--kc-scale-0);
+}
+
+/* Usage chips, filled column by column. */
+
+.chipColumns {
+  margin: var(--kc-scale-0);
+  padding: var(--kc-scale-0);
+  list-style: none;
+  column-gap: var(--kc-scale-400);
+}
+
+.colorChip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kc-scale-300);
+  margin-block-end: var(--kc-scale-200);
+  padding: var(--kc-scale-200) var(--kc-scale-400);
+  border-radius: var(--kc-border-radius-lg);
+  background: var(--kc-surface-neutral-very-light);
+  break-inside: avoid;
+}
+
+.chipSwatch {
+  flex: none;
+  inline-size: var(--kc-scale-700);
+  block-size: var(--kc-scale-700);
+  border: var(--kc-border-width-sm) solid var(--kc-border-default-light);
+  border-radius: var(--kc-border-radius-md);
+}
+
+.chipText {
+  min-inline-size: var(--kc-scale-0);
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-xsm-font-size);
+  line-height: var(--kc-paragraph-xsm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.chipName,
+.chipMeta {
+  margin: var(--kc-scale-0);
+}
+
+.chipName {
+  color: var(--kc-text-body);
+}
+
+/* Color bars (primitive ramps and alias roles). */
+
+.barList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--kc-scale-1600), 1fr));
+  gap: var(--kc-scale-300) var(--kc-scale-200);
+  margin: var(--kc-scale-0);
+  padding: var(--kc-scale-0);
+  list-style: none;
+}
+
+.barItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-scale-100);
+  min-inline-size: var(--kc-scale-0);
+  color: var(--kc-text-body-light);
+  font-size: var(--kc-paragraph-xsm-font-size);
+  line-height: var(--kc-paragraph-xsm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.colorBar {
+  display: block;
+  box-sizing: border-box;
+  block-size: var(--kc-scale-600);
+  border-radius: var(--kc-border-radius-lg);
+}
+
+.colorBarBordered {
+  border: var(--kc-border-width-sm) solid var(--kc-border-default-light);
+}
+
+.barName {
+  color: var(--kc-text-body);
+}
+
 /* D2: two columns from a preview width of 1024px; below that they stack. */
 @media (min-width: 1024px) {
   .docsBarInner {
@@ -407,13 +525,22 @@
   .card {
     padding: var(--kc-scale-600);
   }
+
+  .docsPart + .docsPart {
+    padding-block-start: var(--kc-scale-1200);
+  }
 }
 
 /*
- * Narrow card: below 640px card width, the layer cards and the chain rows
- * stack (with ↓ arrows); from 640px they sit in a row (with → arrows).
+ * Narrow card: below 640px width of a card or plain content, the layer cards
+ * and the chain rows stack (with ↓ arrows) and the usage chips sit in one
+ * column; from 640px they sit in a row (with → arrows) and in two columns.
  */
 @container (min-width: 640px) {
+  .chipColumns {
+    column-count: 2;
+  }
+
   .layerRow {
     flex-direction: row;
     align-items: stretch;
@@ -534,13 +661,7 @@
   border-block-end: none;
 }
 
-/* Colors page */
-
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--kc-scale-300);
-}
+/* Used by the Spacing & Borders page until its design stage. */
 
 .colorList,
 .palette {
@@ -555,26 +676,11 @@
   gap: var(--kc-scale-400);
 }
 
-.colorRow {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--kc-scale-400);
-}
-
-.swatch {
-  display: block;
-  flex: none;
-  inline-size: var(--kc-scale-1200);
-  block-size: var(--kc-scale-1200);
-  border: var(--kc-border-width-sm) solid var(--kc-border-default);
-  border-radius: var(--kc-border-radius-md);
-}
-
 .colorInfo {
   display: flex;
   flex-direction: column;
   gap: var(--kc-scale-100);
-  min-inline-size: 0;
+  min-inline-size: var(--kc-scale-0);
   overflow-wrap: anywhere;
 }
 

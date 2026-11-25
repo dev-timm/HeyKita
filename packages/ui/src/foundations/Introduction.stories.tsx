@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Fragment, type ReactNode } from "react";
 import {
+  Arrow,
   cardItemClass,
   DocsPage,
   DocsSection,
@@ -134,32 +135,6 @@ function splitName(name: string) {
 
 function sorted(values: Iterable<string>): string[] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b, "en"));
-}
-
-/** A visible arrow; screen readers hear the words instead. */
-function Arrow({
-  label = "refers to",
-  stack = false,
-}: {
-  label?: string;
-  /** In chains: ↓ in narrow cards, → from 640px card width. */
-  stack?: boolean;
-}) {
-  return (
-    <>
-      <span className={styles.arrow} aria-hidden="true">
-        {stack ? (
-          <>
-            <span className={styles.arrowRight}>{" → "}</span>
-            <span className={styles.arrowDown}>↓</span>
-          </>
-        ) : (
-          " → "
-        )}
-      </span>
-      <span className={styles.visuallyHidden}> {label} </span>
-    </>
-  );
 }
 
 function ColorSwatch({ of }: { of: Token }) {
