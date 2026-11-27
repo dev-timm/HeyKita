@@ -1,5 +1,6 @@
 # Checks every pull request and every push to main:
-# formatting, lint, typecheck and design tokens. No secrets are used.
+# formatting, lint, typecheck, design tokens and the Storybook build.
+# No secrets are used.
 name: CI
 
 on:
@@ -49,3 +50,6 @@ jobs:
 
       - name: Check design tokens are up to date
         run: pnpm tokens:check
+
+      - name: Build Storybook
+        run: pnpm storybook:build
