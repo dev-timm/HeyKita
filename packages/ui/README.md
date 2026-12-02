@@ -1,5 +1,5 @@
-# @kitaconnect/ui
+# @heykita/ui
 
-React components of the KitaConnect design system, documented in Storybook.
+React components of the HeyKita design system, documented in Storybook.
 
 Placeholder: nothing is built here yet.

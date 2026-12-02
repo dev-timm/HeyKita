@@ -1,5 +1,5 @@
-# @kitaconnect/config
+# @heykita/config
 
-Shared TypeScript and ESLint settings used by all KitaConnect packages.
+Shared TypeScript and ESLint settings used by all HeyKita packages.
 
 Placeholder: nothing is built here yet.

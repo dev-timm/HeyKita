@@ -1,4 +1,4 @@
-// Builds dist/tokens.css from src/tokens.json (the export of the Figma "KC Design System" library).
+// Builds dist/tokens.css from src/tokens.json (the export of the Figma "HK Design System" library).
 //
 //   pnpm tokens:build   writes dist/tokens.css
 //   pnpm tokens:check   regenerates the CSS in memory and fails if dist/tokens.css differs
@@ -26,7 +26,7 @@ const DESKTOP_MIN_WIDTH_PX = 768;
 const PX_PER_REM = 16;
 /** rem and px values are rounded to at most this many decimal places. */
 const MAX_DECIMALS = 4;
-const CSS_PREFIX = "--kc-";
+const CSS_PREFIX = "--hk-";
 
 const PRIMITIVES = "Primitives";
 const ALIAS = "Alias";
@@ -64,7 +64,7 @@ const COLLECTIONS = new Map<string, CollectionSpec>([
 
 /** Figma variable names: letters, digits, spaces, "/" and "-" only. */
 const NAME_PATTERN = /^[A-Za-z0-9 /-]+$/;
-const CSS_NAME_PATTERN = /^--kc-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const CSS_NAME_PATTERN = /^--hk-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COLOR_PATTERN = /^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$/;
 const SCOPE_PATTERN = /^[A-Z_]+$/;
 const MIN_NUMBER = 0;
@@ -576,7 +576,7 @@ function deviceSizeText(tokens: Tokens): string {
 function buildCss(tokens: Tokens): string {
   const header = [
     "/*",
-    " * KitaConnect design tokens.",
+    " * HeyKita design tokens.",
     " * Generated from src/tokens.json by scripts/build-tokens.ts. Do not edit by hand.",
     ' * To update: replace src/tokens.json, then run "pnpm tokens:build".',
     " *",

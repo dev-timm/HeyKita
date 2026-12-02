@@ -1,6 +1,6 @@
 {
-  "name": "@kitaconnect/config",
+  "name": "@heykita/config",
   "version": "0.0.0",
   "private": true,
-  "description": "Shared TypeScript and ESLint settings for KitaConnect."
+  "description": "Shared TypeScript and ESLint settings for HeyKita."
 }

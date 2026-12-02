@@ -30,7 +30,7 @@ export function DocsPage({
   return (
     <div className={styles.docsPage}>
       <div className={styles.docsBarInner}>
-        <span>KC Design System</span>
+        <span>HK Design System</span>
         <span>Last export: {tokenData.exportedOn}</span>
       </div>
       <article className={styles.docsContent}>

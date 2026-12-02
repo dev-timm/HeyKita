@@ -340,7 +340,7 @@ function IntroductionPage() {
   return (
     <DocsPage
       title="Token Architecture"
-      lead="How the KC Design System tokens are organised. Every value lives in one of three layers. Each layer points to the one below it, so a change at the bottom (for example the brand purple) flows up to every component automatically."
+      lead="How the HK Design System tokens are organised. Every value lives in one of three layers. Each layer points to the one below it, so a change at the bottom (for example the brand purple) flows up to every component automatically."
     >
       <DocsSection
         id="layers"
@@ -499,7 +499,7 @@ function IntroductionPage() {
             Fills, strokes and text use Semantic / Color; text uses the text
             styles built on Semantic / Typography. Exception for now: border
             width and border radius come from Alias (
-            <code>--kc-border-width-*</code>, <code>--kc-border-radius-*</code>
+            <code>--hk-border-width-*</code>, <code>--hk-border-radius-*</code>
             ).
           </Rule>
           <Rule number={2} title="Alias tokens only point to Primitives.">
@@ -507,9 +507,9 @@ function IntroductionPage() {
           </Rule>
           <Rule number={3} title="Never use Primitives directly in components.">
             Exceptions for now: spacing (padding, gaps) uses the scale directly
-            (<code>--kc-scale-*</code>), because there are no semantic spacing
+            (<code>--hk-scale-*</code>), because there are no semantic spacing
             tokens yet; font family and font weight also come from Primitives (
-            <code>--kc-font-family-*</code>, <code>--kc-font-weight-*</code>).
+            <code>--hk-font-family-*</code>, <code>--hk-font-weight-*</code>).
           </Rule>
           <Rule number={4} title="No hard-coded values.">
             If a value is missing, add a token instead of typing a hex code or
@@ -573,7 +573,7 @@ function IntroductionPage() {
       >
         <div className={styles.cardItem}>
           <p className={styles.itemText}>
-            Each CSS variable is <code>--kc-</code> followed by the Figma name
+            Each CSS variable is <code>--hk-</code> followed by the Figma name
             in lowercase. Slashes and spaces become hyphens.
           </p>
           <ul className={styles.list}>
@@ -640,7 +640,7 @@ function IntroductionPage() {
             </dd>
             <dt>Loaded by</dt>
             <dd>
-              <code>@kitaconnect/tokens/fonts.css</code>, imported in{" "}
+              <code>@heykita/tokens/fonts.css</code>, imported in{" "}
               <code>.storybook/preview.ts</code>; the app will import the same
               file.
             </dd>

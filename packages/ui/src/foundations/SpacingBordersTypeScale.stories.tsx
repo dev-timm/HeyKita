@@ -160,8 +160,8 @@ function typeRows(): readonly TypeRow[] {
     const cells = SIZE_PROPERTIES.map((property) => {
       const token = group.tokens.find((t) => leaf(t.name) === property.name);
       if (token === undefined) fail(`${group.name} has no ${property.name}`);
-      // The hint names this pattern: --kc-<size>-font-size and so on.
-      const expected = `--kc-${group.name}-${property.name}`.replace(/ /g, "-");
+      // The hint names this pattern: --hk-<size>-font-size and so on.
+      const expected = `--hk-${group.name}-${property.name}`.replace(/ /g, "-");
       if (token.cssName !== expected) {
         fail(`${token.cssName} does not follow ${expected}`);
       }
@@ -372,7 +372,7 @@ function SpacingBordersTypeScalePage() {
         meta={
           <>
             {scale.length} steps · CSS:{" "}
-            <span className={styles.noWrap}>--kc-scale-*</span>
+            <span className={styles.noWrap}>--hk-scale-*</span>
           </>
         }
       >
@@ -400,8 +400,8 @@ function SpacingBordersTypeScalePage() {
         meta={
           <>
             {widths.length} widths · {radii.length} radii · CSS:{" "}
-            <span className={styles.noWrap}>--kc-border-width-*</span>,{" "}
-            <span className={styles.noWrap}>--kc-border-radius-*</span>
+            <span className={styles.noWrap}>--hk-border-width-*</span>,{" "}
+            <span className={styles.noWrap}>--hk-border-radius-*</span>
           </>
         }
       >
@@ -466,7 +466,7 @@ function SpacingBordersTypeScalePage() {
         <TypeTable rows={rows} />
         <p className={styles.itemText}>
           Values in px; CSS uses rem (px ÷ {PX_PER_REM}). CSS names follow{" "}
-          <code>{"--kc-<size>-font-size"}</code>, <code>-line-height</code> and{" "}
+          <code>{"--hk-<size>-font-size"}</code>, <code>-line-height</code> and{" "}
           <code>-paragraph-spacing</code>, e.g.{" "}
           <code>{example.token.cssName}</code>: {rem(example.token, "Desktop")}{" "}
           on Desktop, {rem(example.token, "Mobile")} on Mobile.

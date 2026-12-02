@@ -1,5 +1,5 @@
 {
-  "extends": "@kitaconnect/config/tsconfig.base.json",
+  "extends": "@heykita/config/tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["es2023", "dom"],

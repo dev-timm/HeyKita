@@ -169,7 +169,7 @@ importers:
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.14.0)
-      '@kitaconnect/config':
+      '@heykita/config':
         specifier: workspace:*
         version: link:packages/config
       eslint:
@@ -187,7 +187,7 @@ importers:
 
   apps/web:
     devDependencies:
-      '@kitaconnect/config':
+      '@heykita/config':
         specifier: workspace:*
         version: link:../../packages/config
 
@@ -195,16 +195,16 @@ importers:
 
   packages/tokens:
     devDependencies:
-      '@kitaconnect/config':
+      '@heykita/config':
         specifier: workspace:*
         version: link:../config
 
   packages/ui:
     devDependencies:
-      '@kitaconnect/config':
+      '@heykita/config':
         specifier: workspace:*
         version: link:../config
-      '@kitaconnect/tokens':
+      '@heykita/tokens':
         specifier: workspace:*
         version: link:../tokens
       '@storybook/addon-a11y':

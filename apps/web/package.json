@@ -1,12 +1,12 @@
 {
-  "name": "@kitaconnect/web",
+  "name": "@heykita/web",
   "version": "0.0.0",
   "private": true,
-  "description": "KitaConnect landing page and web app (Next.js).",
+  "description": "HeyKita landing page and web app (Next.js).",
   "scripts": {
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@kitaconnect/config": "workspace:*"
+    "@heykita/config": "workspace:*"
   }
 }

@@ -1,4 +1,4 @@
 {
-  "extends": "@kitaconnect/config/tsconfig.base.json",
+  "extends": "@heykita/config/tsconfig.base.json",
   "include": ["src"]
 }

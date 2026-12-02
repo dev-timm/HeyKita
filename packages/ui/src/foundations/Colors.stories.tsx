@@ -302,7 +302,7 @@ function ColorsPage() {
   return (
     <DocsPage
       title="Colors"
-      lead="The color tokens of the KC Design System in three layers. Components use the usage colors; these point to alias roles, which point to the primitive ramps."
+      lead="The color tokens of the HK Design System in three layers. Components use the usage colors; these point to alias roles, which point to the primitive ramps."
     >
       <DocsPart
         id="usage"
@@ -359,7 +359,7 @@ function ColorsPage() {
                 <>
                   {group.tokens.length} {isFoundations ? "colors" : "steps"} ·
                   CSS:{" "}
-                  <span className={styles.noWrap}>--kc-{group.name}-*</span>
+                  <span className={styles.noWrap}>--hk-{group.name}-*</span>
                 </>
               }
             >
@@ -402,7 +402,7 @@ function ColorsPage() {
               meta={
                 <>
                   {tokens.length} tokens · CSS:{" "}
-                  <span className={styles.noWrap}>--kc-{group.name}-*</span>
+                  <span className={styles.noWrap}>--hk-{group.name}-*</span>
                 </>
               }
             >

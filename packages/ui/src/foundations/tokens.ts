@@ -5,10 +5,10 @@
 // (allowlists, references, loops) lives in packages/tokens/scripts/build-tokens.ts and runs
 // in CI; this file only checks what the pages rely on.
 //
-// CSS names follow the same rule as the build script: "--kc-" + the Figma name in
+// CSS names follow the same rule as the build script: "--hk-" + the Figma name in
 // lowercase, with "/" and spaces turned into "-".
 
-import tokensJson from "@kitaconnect/tokens/tokens.json";
+import tokensJson from "@heykita/tokens/tokens.json";
 
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/;
 const MAX_REFERENCE_STEPS = 10;
@@ -37,7 +37,7 @@ export interface Token {
   /** The Figma name, e.g. "text/body". */
   readonly name: string;
   readonly type: TokenType;
-  /** The CSS variable, e.g. "--kc-text-body". */
+  /** The CSS variable, e.g. "--hk-text-body". */
   readonly cssName: string;
   /** One value per mode, e.g. "Light" and "Dark". */
   readonly values: ReadonlyMap<string, TokenValue>;
@@ -57,7 +57,7 @@ export interface TokenData {
 }
 
 const TOKEN_TYPES: readonly string[] = ["COLOR", "FLOAT", "STRING"];
-const CSS_NAME_PATTERN = /^--kc-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const CSS_NAME_PATTERN = /^--hk-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Documents the design widths only; the build script outputs no CSS variable for it. */
 const DEVICE_SIZE = "Device Size";
 
@@ -89,7 +89,7 @@ function isCollectionName(value: string): value is CollectionName {
 }
 
 export function toCssName(figmaName: string): string {
-  return "--kc-" + figmaName.toLowerCase().replace(/[ /]/g, "-");
+  return "--hk-" + figmaName.toLowerCase().replace(/[ /]/g, "-");
 }
 
 function parseValue(raw: unknown, where: string): TokenValue {

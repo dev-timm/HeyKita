@@ -1,6 +1,6 @@
-# @kitaconnect/tokens
+# @heykita/tokens
 
-Design tokens from the Figma library "KC Design System", turned into CSS custom properties.
+Design tokens from the Figma library "HK Design System", turned into CSS custom properties.
 
 - Source: `src/tokens.json` (exported from Figma, never edited by hand)
 - Output: `dist/tokens.css` (generated and committed, never edited by hand)
@@ -17,25 +17,25 @@ The tokens have three layers in four Figma collections:
 | Usage      | `Semantic / Color`      | text, icon, surface and border colors                                                             | references to Alias, Light and Dark mode |
 | Usage      | `Semantic / Typography` | font size, line height, paragraph spacing                                                         | numbers, Mobile and Desktop mode         |
 
-References stay references in the CSS, so `--kc-text-body` is `var(--kc-neutral-default)`, which is
-`var(--kc-grey-700)`. Changing a Primitive changes everything that refers to it.
+References stay references in the CSS, so `--hk-text-body` is `var(--hk-neutral-default)`, which is
+`var(--hk-grey-700)`. Changing a Primitive changes everything that refers to it.
 
 Components use Usage tokens. Until more Usage tokens exist:
 
-- border width and border radius come from Alias (`--kc-border-width-*`, `--kc-border-radius-*`)
-- spacing uses the Primitives scale directly (`--kc-scale-*`), because there are no semantic
+- border width and border radius come from Alias (`--hk-border-width-*`, `--hk-border-radius-*`)
+- spacing uses the Primitives scale directly (`--hk-scale-*`), because there are no semantic
   spacing tokens yet
 
 ## Naming
 
-Every CSS name is `--kc-` plus the Figma name in lowercase, with `/` and spaces turned into `-`:
+Every CSS name is `--hk-` plus the Figma name in lowercase, with `/` and spaces turned into `-`:
 
 | Figma name              | CSS name                     |
 | ----------------------- | ---------------------------- |
-| `text/primary`          | `--kc-text-primary`          |
-| `border radius/md`      | `--kc-border-radius-md`      |
-| `font weight/semi bold` | `--kc-font-weight-semi-bold` |
-| `h1/font size`          | `--kc-h1-font-size`          |
+| `text/primary`          | `--hk-text-primary`          |
+| `border radius/md`      | `--hk-border-radius-md`      |
+| `font weight/semi bold` | `--hk-font-weight-semi-bold` |
+| `h1/font size`          | `--hk-h1-font-size`          |
 
 ## Modes
 
@@ -62,15 +62,15 @@ Fonts are not loaded by this package.
 
 The package exports one file:
 
-    @kitaconnect/tokens/tokens.css
+    @heykita/tokens/tokens.css
 
 It will be imported once in the app and in Storybook. Components then use the variables, for
-example `color: var(--kc-text-body);`.
+example `color: var(--hk-text-body);`.
 
 ## Where tokens.json comes from
 
-`src/tokens.json` is exported from the published "KC Design System" library. It is read through the
-separate "KitaConnect - AI Drafts" file with the official Figma tools only. The source file is never
+`src/tokens.json` is exported from the published "HK Design System" library. It is read through the
+separate "HeyKita - AI Drafts" file with the official Figma tools only. The source file is never
 edited for this.
 
 `tokens.json` must stay byte-identical to the export. It is excluded from Prettier

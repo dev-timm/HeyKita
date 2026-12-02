@@ -4,6 +4,10 @@
 - Status: Accepted
 - Branch: feat/design-tokens
 
+> **Rename (2026-12-02):** The product is now called HeyKita. Since then: package scope
+> `@heykita/`, CSS prefix `--hk-`, Figma library "HK Design System", draft file "HeyKita - AI
+> Drafts". The text below is unchanged from the time of the decision.
+
 ## Context
 
 The Figma library "KC Design System" holds the design tokens as variables. Storybook, the landing page and the app need them as CSS custom properties, generated from one source.
