@@ -4,6 +4,10 @@
 - Status: Accepted
 - Branch: `chore/monorepo-skeleton`
 
+> **Rename (2026-12-02):** The product is now called HeyKita. Since then: package scope
+> `@heykita/`, CSS prefix `--hk-`, Figma library "HK Design System", draft file "HeyKita - AI
+> Drafts". The text below is unchanged from the time of the decision.
+
 ## Context
 
 Phase 2 sets up the empty monorepo described in CLAUDE.md before any design system,

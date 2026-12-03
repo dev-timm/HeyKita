@@ -1,12 +1,25 @@
 {
-  "name": "@kitaconnect/ui",
+  "name": "@heykita/ui",
   "version": "0.0.0",
   "private": true,
-  "description": "KitaConnect React components and Storybook.",
+  "description": "HeyKita React components and Storybook.",
+  "type": "module",
   "scripts": {
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "storybook": "STORYBOOK_DISABLE_TELEMETRY=true storybook dev -p 6006 -h 127.0.0.1 --no-version-updates",
+    "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=true storybook build"
   },
   "devDependencies": {
-    "@kitaconnect/config": "workspace:*"
+    "@heykita/config": "workspace:*",
+    "@heykita/tokens": "workspace:*",
+    "@storybook/addon-a11y": "10.6.6",
+    "@storybook/react-vite": "10.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.6",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
   }
 }

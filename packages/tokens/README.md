@@ -1,6 +1,6 @@
-# @kitaconnect/tokens
+# @heykita/tokens
 
-Design tokens from the Figma library "KC Design System", turned into CSS custom properties.
+Design tokens from the Figma library "HK Design System", turned into CSS custom properties.
 
 - Source: `src/tokens.json` (exported from Figma, never edited by hand)
 - Output: `dist/tokens.css` (generated and committed, never edited by hand)
@@ -17,25 +17,27 @@ The tokens have three layers in four Figma collections:
 | Usage      | `Semantic / Color`      | text, icon, surface and border colors                                                             | references to Alias, Light and Dark mode |
 | Usage      | `Semantic / Typography` | font size, line height, paragraph spacing                                                         | numbers, Mobile and Desktop mode         |
 
-References stay references in the CSS, so `--kc-text-body` is `var(--kc-neutral-default)`, which is
-`var(--kc-grey-700)`. Changing a Primitive changes everything that refers to it.
+References stay references in the CSS, so `--hk-text-body` is `var(--hk-neutral-default)`, which is
+`var(--hk-grey-700)`. Changing a Primitive changes everything that refers to it.
 
 Components use Usage tokens. Until more Usage tokens exist:
 
-- border width and border radius come from Alias (`--kc-border-width-*`, `--kc-border-radius-*`)
-- spacing uses the Primitives scale directly (`--kc-scale-*`), because there are no semantic
+- border width and border radius come from Alias (`--hk-border-width-*`, `--hk-border-radius-*`)
+- spacing uses the Primitives scale directly (`--hk-scale-*`), because there are no semantic
   spacing tokens yet
+- font family and font weight use the Primitives (`--hk-font-family-*`, `--hk-font-weight-*`) until
+  semantic typography tokens exist
 
 ## Naming
 
-Every CSS name is `--kc-` plus the Figma name in lowercase, with `/` and spaces turned into `-`:
+Every CSS name is `--hk-` plus the Figma name in lowercase, with `/` and spaces turned into `-`:
 
 | Figma name              | CSS name                     |
 | ----------------------- | ---------------------------- |
-| `text/primary`          | `--kc-text-primary`          |
-| `border radius/md`      | `--kc-border-radius-md`      |
-| `font weight/semi bold` | `--kc-font-weight-semi-bold` |
-| `h1/font size`          | `--kc-h1-font-size`          |
+| `text/primary`          | `--hk-text-primary`          |
+| `border radius/md`      | `--hk-border-radius-md`      |
+| `font weight/semi bold` | `--hk-font-weight-semi-bold` |
+| `h1/font size`          | `--hk-h1-font-size`          |
 
 ## Modes
 
@@ -56,30 +58,47 @@ Every CSS name is `--kc-` plus the Figma name in lowercase, with `/` and spaces 
 | font weight                                  | numbers: Regular 400, Medium 500, Semi Bold 600, Bold 700, Black 900 |
 | font family                                  | `"Inter", system-ui, sans-serif`                                     |
 
-Fonts are not loaded by this package.
+The package includes the Inter font in `fonts/` (SIL Open Font License 1.1, source and checksums
+in `fonts/SOURCE.md`).
 
 ## Using the tokens
 
-The package exports one file:
+The package exports three files:
 
-    @kitaconnect/tokens/tokens.css
+| Import                        | What it is                                                        |
+| ----------------------------- | ----------------------------------------------------------------- |
+| `@heykita/tokens/tokens.css`  | the CSS variables                                                 |
+| `@heykita/tokens/fonts.css`   | the `@font-face` rule for Inter (local file only)                 |
+| `@heykita/tokens/tokens.json` | the Figma export, read directly by the Storybook foundation pages |
 
-It will be imported once in the app and in Storybook. Components then use the variables, for
-example `color: var(--kc-text-body);`.
+`tokens.css` and `fonts.css` are imported once in Storybook (`packages/ui/.storybook/preview.ts`).
+The app will use the same two imports. Components then use the variables, for example
+`color: var(--hk-text-body);`.
 
 ## Where tokens.json comes from
 
-`src/tokens.json` is exported from the published "KC Design System" library. It is read through the
-separate "KitaConnect - AI Drafts" file with the official Figma tools only. The source file is never
-edited for this.
+`src/tokens.json` is an export of the published "HK Design System" library. It must stay
+byte-identical to the export, so it is excluded from Prettier (`.prettierignore`).
 
-`tokens.json` must stay byte-identical to the export. It is excluded from Prettier
-(`.prettierignore`) so formatting never changes it.
+## Export procedure
+
+This is the current procedure. Decision note 0002 keeps the original one as history.
+
+1. The owner publishes the "HK Design System" library in Figma. After a rename (of the library or
+   of variables), publish it again before exporting.
+2. In the Claude chat (never in Claude Code), Claude reads the published variables through the
+   separate file "HeyKita - AI Drafts" (library enabled), with the official Figma tools only. The
+   owner reviews every script before it runs. The source file is never changed.
+3. Claude builds `tokens.json` and validates it: counts per collection, and every reference target
+   exists. Claude also compares the new file line by line with the current one (the owner uploads
+   the current file first).
+4. The owner downloads the file and drags it into `src/`. Copy-paste once lost the final newline.
+5. Claude Code compares its SHA-256 with the value from the export and checks that the diff is
+   the expected one. Only then does `pnpm tokens:build` run.
 
 ## Updating the tokens
 
-1. Export the variables from the published library again and replace `src/tokens.json` (the export
-   procedure is described in docs/decisions/0002).
+1. Replace `src/tokens.json` by following the export procedure above, including the checksum check.
 2. Run `pnpm tokens:build` from the repo root. It validates the file and writes `dist/tokens.css`.
 3. Review the changes in `dist/tokens.css` with `git diff`.
 4. Commit `src/tokens.json` and `dist/tokens.css` together.

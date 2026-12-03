@@ -1,8 +1,8 @@
 {
-  "name": "kitaconnect",
+  "name": "heykita",
   "version": "0.0.0",
   "private": true,
-  "description": "KitaConnect monorepo: design system, landing page and web app.",
+  "description": "HeyKita monorepo: design system, landing page and web app.",
   "packageManager": "pnpm@12.16.1",
   "engines": {
     "node": ">=26 <27",
@@ -13,12 +13,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "tokens:build": "pnpm --filter @kitaconnect/tokens build",
-    "tokens:check": "pnpm --filter @kitaconnect/tokens check"
+    "tokens:build": "pnpm --filter @heykita/tokens build",
+    "tokens:check": "pnpm --filter @heykita/tokens check",
+    "storybook": "pnpm --filter @heykita/ui storybook",
+    "storybook:build": "pnpm --filter @heykita/ui build-storybook"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@kitaconnect/config": "workspace:*",
+    "@heykita/config": "workspace:*",
     "eslint": "10.14.0",
     "prettier": "3.9.10",
     "typescript": "6.0.3",

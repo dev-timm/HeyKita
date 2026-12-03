@@ -1,4 +1,4 @@
-// Shared ESLint settings for all KitaConnect packages.
+// Shared ESLint settings for all HeyKita packages.
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";

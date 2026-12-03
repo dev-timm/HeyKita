@@ -1,0 +1,808 @@
+/*
+ * Docs layout values (owner decision D1, 2026-11-24): layout widths for the
+ * Storybook docs pages only, plus the unitless spacing bar factor (stage 4:
+ * 3 in narrow cards, 4 from 640px card width). They are not design tokens and
+ * must never be used in components. CSS cannot read custom properties inside
+ * media or container queries, so the two switch points are written in their
+ * queries below (marked "D2" and "Narrow card"); they are part of the same
+ * exception.
+ */
+.docsPage {
+  --docs-content-max-width: 1312px;
+  --docs-description-width: 320px;
+  --docs-column-gap: 128px;
+  --docs-lead-max-width: 650px;
+  --docs-bar-factor: 3;
+
+  background: var(--hk-surface-page);
+  color: var(--hk-text-body);
+  font-family: var(--hk-font-family-body);
+  font-weight: var(--hk-font-weight-medium);
+  font-size: var(--hk-paragraph-md-font-size);
+  line-height: var(--hk-paragraph-md-line-height);
+}
+
+.docsPage code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Docs layout (Step 8b). Token variables only, apart from the D1 values. */
+
+.docsBarInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hk-scale-100) var(--hk-scale-400);
+  padding: var(--hk-scale-400);
+  color: var(--hk-text-body);
+  font-size: var(--hk-paragraph-xsm-font-size);
+  line-height: var(--hk-paragraph-xsm-line-height);
+  text-transform: uppercase;
+}
+
+.docsContent {
+  max-inline-size: var(--docs-content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--hk-scale-400);
+}
+
+.docsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-600);
+  padding-block: var(--hk-scale-800);
+}
+
+.lead {
+  max-inline-size: var(--docs-lead-max-width);
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-lg-font-size);
+  line-height: var(--hk-paragraph-lg-line-height);
+}
+
+.docsSection {
+  display: grid;
+  gap: var(--hk-scale-600);
+  padding-block: var(--hk-scale-800);
+}
+
+.docsSection + .docsSection {
+  border-block-start: var(--hk-border-width-sm) solid
+    var(--hk-border-default-light);
+}
+
+.docsDescription,
+.descriptionText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-300);
+}
+
+.descriptionText {
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-sm-font-size);
+  line-height: var(--hk-paragraph-sm-line-height);
+}
+
+.descriptionText p,
+.meta {
+  margin: var(--hk-scale-0);
+}
+
+.meta {
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-xsm-font-size);
+  line-height: var(--hk-paragraph-xsm-line-height);
+}
+
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-300);
+  min-inline-size: var(--hk-scale-0);
+  padding: var(--hk-scale-400);
+  border-radius: var(--hk-border-radius-lg);
+  background: var(--hk-surface-neutral-very-light);
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-xsm-font-size);
+  line-height: var(--hk-paragraph-xsm-line-height);
+}
+
+.cardLabel {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-xsm-font-size);
+  line-height: var(--hk-paragraph-xsm-line-height);
+  text-transform: uppercase;
+}
+
+.cardHighlight > .cardLabel,
+.cardItemHighlight > .cardLabel {
+  color: var(--hk-text-primary);
+}
+
+.cardItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-300);
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+}
+
+.cardItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-200);
+  min-inline-size: var(--hk-scale-0);
+  padding: var(--hk-scale-400);
+  border-radius: var(--hk-border-radius-md);
+  background: var(--hk-surface-default);
+  overflow-wrap: anywhere;
+}
+
+.card .values {
+  grid-template-columns: auto minmax(var(--hk-scale-0), 1fr);
+}
+
+.card .values dt {
+  white-space: nowrap;
+}
+
+.card .values dd {
+  overflow-wrap: anywhere;
+}
+
+.card.cardHighlight,
+.cardItem.cardItemHighlight {
+  background: var(--hk-surface-primary-light);
+}
+
+.itemText {
+  margin: var(--hk-scale-0);
+}
+
+/* Inside cards: dark text for names, examples and values; light for the rest. */
+.darkText {
+  color: var(--hk-text-body);
+}
+
+.lightText {
+  color: var(--hk-text-body-light);
+}
+
+.layerName {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body);
+  font-family: var(--hk-font-family-headings);
+  font-weight: var(--hk-font-weight-bold);
+  font-size: var(--hk-h4-font-size);
+  line-height: var(--hk-h4-line-height);
+}
+
+/* The table inside a card: white rows; the focus ring stays. */
+
+.card .tableWrap {
+  border: none;
+  border-radius: var(--hk-border-radius-md);
+}
+
+.card .tableWrap:focus-visible {
+  outline: var(--hk-border-width-md) solid var(--hk-border-primary-focus);
+  outline-offset: var(--hk-scale-50);
+}
+
+.card .table {
+  border-collapse: separate;
+  border-spacing: var(--hk-scale-0) var(--hk-scale-300);
+}
+
+.card .table th,
+.card .table td {
+  border-block-end: none;
+}
+
+.card .table thead th {
+  background: none;
+  color: var(--hk-text-body-light);
+  font-weight: var(--hk-font-weight-medium);
+}
+
+/* Body cells are dark; the Contains column uses .lightText. */
+.card .table tbody > tr > * {
+  background: var(--hk-surface-default);
+  color: var(--hk-text-body);
+}
+
+.card .table tbody th {
+  font-weight: var(--hk-font-weight-medium);
+}
+
+.card .table tbody > tr > .lightText {
+  color: var(--hk-text-body-light);
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.card .table tbody > tr > :first-child {
+  border-start-start-radius: var(--hk-border-radius-md);
+  border-end-start-radius: var(--hk-border-radius-md);
+}
+
+.card .table tbody > tr > :last-child {
+  border-start-end-radius: var(--hk-border-radius-md);
+  border-end-end-radius: var(--hk-border-radius-md);
+}
+
+/* Layer cards */
+
+.layerRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-200);
+}
+
+.layerArrow {
+  align-self: center;
+  color: var(--hk-text-body-light);
+}
+
+.arrow {
+  color: var(--hk-text-body-light);
+}
+
+.arrowRight {
+  display: none;
+}
+
+/* Reference chains */
+
+.chainGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-200);
+}
+
+.chainRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hk-scale-200);
+  margin: var(--hk-scale-0);
+}
+
+.chainMode {
+  min-inline-size: var(--hk-scale-1000);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hk-scale-100);
+  padding: var(--hk-scale-100) var(--hk-scale-200);
+  border-radius: var(--hk-border-radius-md);
+  background: var(--hk-surface-default);
+  color: var(--hk-text-body);
+  overflow-wrap: anywhere;
+}
+
+.swatchSmall {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  border: var(--hk-border-width-sm) solid var(--hk-border-default);
+}
+
+.swatchSmall {
+  inline-size: var(--hk-scale-400);
+  block-size: var(--hk-scale-400);
+  border-radius: var(--hk-border-radius-sm);
+}
+
+/* Rules */
+
+.ruleItem {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--hk-scale-300);
+}
+
+.ruleNumber {
+  flex: none;
+  color: var(--hk-text-primary);
+  font-weight: var(--hk-font-weight-semi-bold);
+}
+
+.ruleBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-100);
+  min-inline-size: var(--hk-scale-0);
+}
+
+.ruleTitle,
+.ruleText {
+  margin: var(--hk-scale-0);
+}
+
+.ruleTitle {
+  color: var(--hk-text-body);
+  font-weight: var(--hk-font-weight-semi-bold);
+}
+
+/* Naming rows */
+
+.patternTitle {
+  color: var(--hk-text-body);
+  font-size: var(--hk-paragraph-sm-font-size);
+  font-weight: var(--hk-font-weight-semi-bold);
+  line-height: var(--hk-paragraph-sm-line-height);
+}
+
+.nameRow {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--hk-scale-400);
+}
+
+.nameLabel {
+  flex: none;
+  min-inline-size: var(--hk-scale-1600);
+  color: var(--hk-text-body);
+}
+
+.inlineList {
+  min-inline-size: var(--hk-scale-0);
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+}
+
+.inlineList > li {
+  display: inline;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: var(--hk-scale-25);
+  block-size: var(--hk-scale-25);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Parts: a heading and intro above several sections (Colors page). */
+
+.docsPart + .docsPart {
+  padding-block-start: var(--hk-scale-800);
+  border-block-start: var(--hk-border-width-sm) solid
+    var(--hk-border-default-light);
+}
+
+.partHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-300);
+}
+
+.partTitle {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-headings);
+  font-family: var(--hk-font-family-headings);
+  font-weight: var(--hk-font-weight-bold);
+  font-size: var(--hk-h2-font-size);
+  line-height: var(--hk-h2-line-height);
+}
+
+.partIntro {
+  max-inline-size: var(--docs-lead-max-width);
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body-light);
+}
+
+/* Plain sections: content without a card, still a container for the 640px query. */
+
+.plainContent {
+  container-type: inline-size;
+  min-inline-size: var(--hk-scale-0);
+}
+
+/* Usage chips, filled column by column. */
+
+.chipColumns {
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+  column-gap: var(--hk-scale-400);
+}
+
+.colorChip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hk-scale-300);
+  margin-block-end: var(--hk-scale-200);
+  padding: var(--hk-scale-200) var(--hk-scale-400);
+  border-radius: var(--hk-border-radius-lg);
+  background: var(--hk-surface-neutral-very-light);
+  break-inside: avoid;
+}
+
+.chipSwatch {
+  flex: none;
+  inline-size: var(--hk-scale-700);
+  block-size: var(--hk-scale-700);
+  border: var(--hk-border-width-sm) solid var(--hk-border-default-light);
+  border-radius: var(--hk-border-radius-md);
+}
+
+.chipText {
+  min-inline-size: var(--hk-scale-0);
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-xsm-font-size);
+  line-height: var(--hk-paragraph-xsm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.chipName,
+.chipMeta {
+  margin: var(--hk-scale-0);
+}
+
+.chipName {
+  color: var(--hk-text-body);
+}
+
+/* Color bars (primitive ramps and alias roles). */
+
+.barList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--hk-scale-1600), 1fr));
+  gap: var(--hk-scale-300) var(--hk-scale-200);
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+}
+
+.barItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-100);
+  min-inline-size: var(--hk-scale-0);
+  color: var(--hk-text-body-light);
+  font-size: var(--hk-paragraph-xsm-font-size);
+  line-height: var(--hk-paragraph-xsm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.colorBar {
+  display: block;
+  box-sizing: border-box;
+  block-size: var(--hk-scale-600);
+  border-radius: var(--hk-border-radius-lg);
+}
+
+.colorBarBordered {
+  border: var(--hk-border-width-sm) solid var(--hk-border-default-light);
+}
+
+.barName {
+  color: var(--hk-text-body);
+}
+
+/* D2: two columns from a preview width of 1024px; below that they stack. */
+@media (min-width: 1024px) {
+  .docsBarInner {
+    padding: var(--hk-scale-1000) var(--hk-scale-800);
+  }
+
+  .docsHeader {
+    padding-block: var(--hk-scale-1600);
+  }
+
+  .docsContent {
+    padding-inline: var(--hk-scale-1600);
+  }
+
+  .docsSection {
+    padding-block: var(--hk-scale-1200);
+    grid-template-columns:
+      var(--docs-description-width)
+      minmax(var(--hk-scale-0), 1fr);
+    column-gap: var(--docs-column-gap);
+  }
+
+  .card {
+    padding: var(--hk-scale-600);
+  }
+
+  .docsPart + .docsPart {
+    padding-block-start: var(--hk-scale-1200);
+  }
+}
+
+/*
+ * Narrow card: below 640px width of a card or plain content, the layer cards
+ * and the chain rows stack (with ↓ arrows), the usage chips sit in one column
+ * and the body style labels sit above their samples, and the spacing bars and
+ * "Referred to by" sit below their name and value (3 × value); from 640px they
+ * sit in a row (with → arrows), in two columns, beside their samples, and in
+ * one line after the value (4 × value).
+ */
+@container (min-width: 640px) {
+  .chipColumns {
+    column-count: 2;
+  }
+
+  .layerRow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .layerRow > .cardItem {
+    flex: 1 1 var(--hk-scale-0);
+  }
+
+  .chainRow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .arrowRight {
+    display: inline;
+  }
+
+  .arrowDown {
+    display: none;
+  }
+
+  /* Two classes, so it wins over the base rule further down the file. */
+  .variantList > .variantRow {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--hk-scale-400);
+  }
+
+  /* Two or three classes, so they win over the base rules further down. */
+  .cardItems > .scaleRow {
+    --docs-bar-factor: 4;
+
+    grid-template-columns:
+      var(--hk-scale-1000) var(--hk-scale-1000)
+      auto minmax(var(--hk-scale-0), auto);
+  }
+
+  .cardItems > .scaleRow > .scaleBar,
+  .cardItems > .scaleRow > .scaleUsers {
+    grid-column: auto;
+  }
+}
+
+/* Shared plain styles: page title and section headings (DocsLayout), lists,
+   tables and value lists (Introduction). Token variables only. */
+
+.title {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-headings);
+  font-family: var(--hk-font-family-headings);
+  font-weight: var(--hk-font-weight-black);
+  font-size: var(--hk-h1-font-size);
+  line-height: var(--hk-h1-line-height);
+}
+
+.subheading {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-headings);
+  font-family: var(--hk-font-family-headings);
+  font-weight: var(--hk-font-weight-bold);
+  font-size: var(--hk-h3-font-size);
+  line-height: var(--hk-h3-line-height);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-200);
+  margin: var(--hk-scale-0);
+  padding-inline-start: var(--hk-scale-600);
+}
+
+.list .list {
+  margin-block-start: var(--hk-scale-200);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: var(--hk-border-width-sm) solid var(--hk-border-default);
+  border-radius: var(--hk-border-radius-lg);
+}
+
+.tableWrap:focus-visible {
+  outline: var(--hk-border-width-md) solid var(--hk-border-primary-focus);
+  outline-offset: var(--hk-scale-50);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--hk-scale-200) var(--hk-scale-300);
+  border-block-end: var(--hk-border-width-sm) solid var(--hk-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--hk-surface-neutral-very-light);
+  font-weight: var(--hk-font-weight-semi-bold);
+}
+
+.table tbody tr:last-child > * {
+  border-block-end: none;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--hk-scale-50) var(--hk-scale-200);
+  margin: var(--hk-scale-0);
+}
+
+.values dt {
+  font-weight: var(--hk-font-weight-semi-bold);
+}
+
+.values dd {
+  margin: var(--hk-scale-0);
+}
+
+/* Typography page (stage 3). Sample fonts come from inline token variables. */
+
+/* Entries directly on the card, without white boxes, separated by spacing only. */
+.plainItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-600);
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+}
+
+.plainItems > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-200);
+  min-inline-size: var(--hk-scale-0);
+  overflow-wrap: anywhere;
+}
+
+/* Body entries: title line to the variant rows. */
+.plainItems > .styleGroup {
+  gap: var(--hk-scale-300);
+}
+
+.styleSample {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body);
+}
+
+.headingSample {
+  color: var(--hk-text-headings);
+}
+
+/* The Link styles: a CSS keyword, there is no token for it. */
+.underline {
+  text-decoration-line: underline;
+}
+
+.sampleCaption {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body-light);
+}
+
+.styleGroupTitle {
+  margin: var(--hk-scale-0);
+  font-size: var(--hk-paragraph-sm-font-size);
+  line-height: var(--hk-paragraph-sm-line-height);
+}
+
+.styleGroupName {
+  color: var(--hk-text-body);
+  font-weight: var(--hk-font-weight-semi-bold);
+}
+
+.styleGroupSize {
+  color: var(--hk-text-body-light);
+  font-weight: var(--hk-font-weight-regular);
+}
+
+.variantList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-300);
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+}
+
+.variantRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-100);
+  min-inline-size: var(--hk-scale-0);
+}
+
+.variantLabel {
+  flex: none;
+  min-inline-size: var(--hk-scale-1600);
+  color: var(--hk-text-body-light);
+}
+
+/* Spacing, Borders & Type Scale page (stage 4). */
+
+/* Rows only as wide as their content (Figma). */
+.scaleList {
+  align-items: flex-start;
+}
+
+/* A white row: name and value, then the bar and "Referred to by" below. */
+.scaleRow {
+  display: grid;
+  grid-template-columns: var(--hk-scale-1000) minmax(var(--hk-scale-0), 1fr);
+  align-items: center;
+  gap: var(--hk-scale-200) var(--hk-scale-400);
+  padding: var(--hk-scale-200) var(--hk-scale-300);
+}
+
+.scaleRow > .scaleBar,
+.scaleRow > .scaleUsers {
+  grid-column: 1 / -1;
+}
+
+/* Decorative; the width comes from the token × --docs-bar-factor. */
+.scaleBar {
+  display: block;
+  justify-self: start;
+  min-inline-size: var(--hk-scale-25);
+  max-inline-size: 100%;
+  block-size: var(--hk-scale-400);
+  border-radius: var(--hk-border-radius-sm);
+  background: var(--hk-surface-primary);
+}
+
+.chipGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-scale-200);
+}
+
+.groupLabel {
+  margin: var(--hk-scale-0);
+  color: var(--hk-text-body);
+  font-size: var(--hk-paragraph-sm-font-size);
+  font-weight: var(--hk-font-weight-semi-bold);
+  line-height: var(--hk-paragraph-sm-line-height);
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hk-scale-200);
+  margin: var(--hk-scale-0);
+  padding: var(--hk-scale-0);
+  list-style: none;
+}
+
+/* The visual gap between the Desktop and Mobile columns. */
+.typeTable .groupStart {
+  padding-inline-start: var(--hk-scale-600);
+}

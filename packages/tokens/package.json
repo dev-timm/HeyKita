@@ -1,11 +1,13 @@
 {
-  "name": "@kitaconnect/tokens",
+  "name": "@heykita/tokens",
   "version": "0.0.0",
   "private": true,
-  "description": "KitaConnect design tokens, generated into CSS variables.",
+  "description": "HeyKita design tokens, generated into CSS variables.",
   "type": "module",
   "exports": {
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./fonts/fonts.css",
+    "./tokens.json": "./src/tokens.json"
   },
   "scripts": {
     "build": "node scripts/build-tokens.ts",
@@ -13,6 +15,6 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@kitaconnect/config": "workspace:*"
+    "@heykita/config": "workspace:*"
   }
 }

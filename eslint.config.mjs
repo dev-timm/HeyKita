@@ -1,5 +1,5 @@
-// ESLint entry point for the whole repo. The shared rules live in @kitaconnect/config.
-import shared from "@kitaconnect/config/eslint.config.mjs";
+// ESLint entry point for the whole repo. The shared rules live in @heykita/config.
+import shared from "@heykita/config/eslint.config.mjs";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig(shared, {

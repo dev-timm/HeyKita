@@ -1,4 +1,10 @@
 {
-  "extends": "@kitaconnect/config/tsconfig.base.json",
-  "include": ["src"]
+  "extends": "@heykita/config/tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["es2023", "dom"],
+    "types": ["vite/client"],
+    "resolveJsonModule": true
+  },
+  "include": ["src", ".storybook/*.ts"]
 }
